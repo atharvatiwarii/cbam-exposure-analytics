@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbam-steel-analytics"
+version = "1.0.0"
+description = "India-EU steel trade and CBAM exposure screening analytics"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2,<4", "numpy>=1.26,<3", "duckdb>=1.1,<2", "requests>=2.32,<3", "python-dotenv>=1.0,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

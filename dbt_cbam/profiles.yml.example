@@ -1,0 +1,7 @@
+cbam_steel_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/warehouse/cbam_analytics.duckdb
+      threads: 4

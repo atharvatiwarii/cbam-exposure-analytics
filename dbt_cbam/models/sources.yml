@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: cbam_inputs
+    schema: main
+    tables:
+      - name: exposure_input
+        description: Row-level Python-calculated CN8 x scenario exposure table.
+        columns:
+          - name: reporter_aggregation_level
+            description: MEMBER_STATE or EU27_AGGREGATE; never total both together.

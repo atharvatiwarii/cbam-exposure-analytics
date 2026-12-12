@@ -1,4 +1,3 @@
-
 """
 UN Comtrade trade data extraction module.
 
@@ -16,7 +15,7 @@ import argparse
 import json
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +24,6 @@ import requests
 from dotenv import load_dotenv
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-
 
 # --------------------------------------------------
 # 1. Project configuration
@@ -36,9 +34,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
-API_URL = (
-    "https://comtradeapi.un.org/data/v1/get/C/A/HS"
-)
+API_URL = "https://comtradeapi.un.org/data/v1/get/C/A/HS"
 
 SOURCE_NAME = "UN Comtrade"
 
@@ -55,6 +51,7 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------
 # 2. API session and authentication
 # --------------------------------------------------
+
 
 def create_session(api_key: str) -> requests.Session:
     """Create an authenticated session with retry handling."""
@@ -77,10 +74,12 @@ def create_session(api_key: str) -> requests.Session:
 
     session.mount("https://", adapter)
 
-    session.headers.update({
-        "Ocp-Apim-Subscription-Key": api_key,
-        "User-Agent": "cbam-exposure-analytics/0.1",
-    })
+    session.headers.update(
+        {
+            "Ocp-Apim-Subscription-Key": api_key,
+            "User-Agent": "cbam-exposure-analytics/0.1",
+        }
+    )
 
     return session
 
@@ -88,6 +87,7 @@ def create_session(api_key: str) -> requests.Session:
 # --------------------------------------------------
 # 3. Extract trade data
 # --------------------------------------------------
+
 
 def fetch_trade_data(
     reporter_code: int = 699,
@@ -102,15 +102,10 @@ def fetch_trade_data(
     api_key = os.getenv("COMTRADE_API_KEY")
 
     if not api_key:
-        raise RuntimeError(
-            "COMTRADE_API_KEY not found. "
-            "Check your project-root .env file."
-        )
+        raise RuntimeError("COMTRADE_API_KEY not found. Check your project-root .env file.")
 
     if not 1 <= max_records <= 100000:
-        raise ValueError(
-            "max_records must be between 1 and 100000."
-        )
+        raise ValueError("max_records must be between 1 and 100000.")
 
     params = {
         "reporterCode": reporter_code,
@@ -122,8 +117,7 @@ def fetch_trade_data(
     }
 
     logger.info(
-        "Requesting UN Comtrade data: reporter=%s, "
-        "partner=%s, year=%s, commodity=%s",
+        "Requesting UN Comtrade data: reporter=%s, partner=%s, year=%s, commodity=%s",
         reporter_code,
         partner_code,
         year,
@@ -131,7 +125,6 @@ def fetch_trade_data(
     )
 
     with create_session(api_key) as session:
-
         response = session.get(
             API_URL,
             params=params,
@@ -140,14 +133,12 @@ def fetch_trade_data(
 
     if response.status_code in (401, 403):
         raise RuntimeError(
-            "UN Comtrade authentication failed. "
-            "Check whether your API key is valid."
+            "UN Comtrade authentication failed. Check whether your API key is valid."
         )
 
     if response.status_code == 429:
         raise RuntimeError(
-            "UN Comtrade rate limit reached after retries. "
-            "Wait before trying again."
+            "UN Comtrade rate limit reached after retries. Wait before trying again."
         )
 
     response.raise_for_status()
@@ -155,14 +146,10 @@ def fetch_trade_data(
     try:
         payload = response.json()
     except ValueError as exc:
-        raise RuntimeError(
-            "The API returned an invalid JSON response."
-        ) from exc
+        raise RuntimeError("The API returned an invalid JSON response.") from exc
 
     if payload.get("error"):
-        raise RuntimeError(
-            f"UN Comtrade API error: {payload['error']}"
-        )
+        raise RuntimeError(f"UN Comtrade API error: {payload['error']}")
 
     logger.info(
         "API request successful. Records returned: %s",
@@ -175,6 +162,7 @@ def fetch_trade_data(
 # --------------------------------------------------
 # 4. Validate and save extracted data
 # --------------------------------------------------
+
 
 def save_trade_data(
     payload: dict[str, Any],
@@ -189,12 +177,9 @@ def save_trade_data(
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(UTC).isoformat()
 
-    filename = (
-        f"comtrade_{reporter_code}_{partner_code}_"
-        f"{year}_{commodity_code}"
-    )
+    filename = f"comtrade_{reporter_code}_{partner_code}_{year}_{commodity_code}"
 
     raw_path = RAW_DIR / f"{filename}.json"
     processed_path = PROCESSED_DIR / f"{filename}.csv"
@@ -207,10 +192,7 @@ def save_trade_data(
     records = payload.get("data", [])
 
     if not records:
-        raise RuntimeError(
-            "No trade records returned. "
-            "Raw API response has been preserved."
-        )
+        raise RuntimeError("No trade records returned. Raw API response has been preserved.")
 
     df = pd.DataFrame(records)
 
@@ -225,9 +207,7 @@ def save_trade_data(
     missing_columns = required_columns - set(df.columns)
 
     if missing_columns:
-        raise ValueError(
-            f"Missing required API columns: {missing_columns}"
-        )
+        raise ValueError(f"Missing required API columns: {missing_columns}")
 
     numeric_columns = [
         "primaryValue",
@@ -269,9 +249,7 @@ def save_trade_data(
         "api_reported_count": payload.get("count"),
         "records_saved": len(df),
         "raw_file": str(raw_path.relative_to(PROJECT_ROOT)),
-        "processed_file": str(
-            processed_path.relative_to(PROJECT_ROOT)
-        ),
+        "processed_file": str(processed_path.relative_to(PROJECT_ROOT)),
     }
 
     with metadata_path.open("w", encoding="utf-8") as file:
@@ -286,11 +264,10 @@ def save_trade_data(
 # 5. Command-line execution
 # --------------------------------------------------
 
+
 def main() -> None:
 
-    parser = argparse.ArgumentParser(
-        description="Extract trade data from UN Comtrade."
-    )
+    parser = argparse.ArgumentParser(description="Extract trade data from UN Comtrade.")
 
     parser.add_argument("--year", type=int, default=2024)
     parser.add_argument("--reporter", type=int, default=699)

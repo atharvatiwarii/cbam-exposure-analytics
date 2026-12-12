@@ -1,0 +1,5 @@
+price_period,price_period_start,price_period_end,publication_date,certificate_price_eur_per_tco2e,price_status,source_reference
+2026-Q1,2026-01-01,2026-03-31,2026-04-07,75.36,published,https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en
+2026-Q2,2026-04-01,2026-06-30,2026-07-06,75.28,published,https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en
+2026-Q3,2026-07-01,2026-09-30,2026-10-05,82.32,published,https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en
+2026-Q4,2026-10-01,2026-12-31,2027-01-04,,not_yet_published_as_of_2026-12-12,https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en

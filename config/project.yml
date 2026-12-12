@@ -1,0 +1,18 @@
+project_name: India-EU Steel CBAM Exposure Analytics
+model_version: 1.0.0
+trade_source:
+  provider: Eurostat Comext
+  dataset: DS-045409
+  partner: IN
+  flow: IMPORT
+  historical_years: [2022, 2023, 2024, 2025]
+  reporter_mode: member_states
+  aggregate_reporter_separate: EU27_2020
+  value_indicator: VALUE_IN_EUROS
+  mass_indicator: QUANTITY_IN_100KG
+  quantity_to_tonnes_multiplier: 0.1
+modeling:
+  country_of_production: IN
+  historical_outputs_are_counterfactual: true
+  require_validated_cn8_scope: true
+  require_verified_origin_credit_for_final_adjusted_cost: true

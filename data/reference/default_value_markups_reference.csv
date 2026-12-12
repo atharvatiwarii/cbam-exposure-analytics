@@ -1,0 +1,4 @@
+model_year,default_markup_pct,regulation_reference,source_note
+2026,0.10,Commission Implementing Regulation (EU) 2025/2621 as corrected by (EU) 2026/1740,Iron and steel default-value mark-up
+2027,0.20,Commission Implementing Regulation (EU) 2025/2621 as corrected by (EU) 2026/1740,Iron and steel default-value mark-up
+2028,0.30,Commission Implementing Regulation (EU) 2025/2621 as corrected by (EU) 2026/1740,Applies from 2028 onwards; duplicate by year or range in operational factors file

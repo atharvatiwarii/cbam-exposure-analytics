@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: stg_exposure
+    columns:
+      - name: cn_code
+        tests: [not_null]
+      - name: scenario_id
+        tests: [not_null]
+      - name: reporter_aggregation_level
+        tests: [not_null]
+      - name: quantity_tonnes
+        tests: [not_null]
+      - name: default_country_applicability
+        tests: [not_null]
+  - name: mart_exposure_by_scenario
+    columns:
+      - name: scenario_id
+        tests: [not_null]
+      - name: reporter_aggregation_level
+        tests: [not_null]

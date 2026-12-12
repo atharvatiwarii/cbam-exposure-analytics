@@ -1,0 +1,22 @@
+select
+    cast(reference_year as integer) as reference_year,
+    cast(model_year as integer) as model_year,
+    cast(regulatory_reference_date as date) as regulatory_reference_date,
+    cast(model_version as varchar) as model_version,
+    cast(analysis_type as varchar) as analysis_type,
+    cast(emissions_basis as varchar) as emissions_basis,
+    cast(reporter_code as varchar) as reporter_code,
+    cast(reporter_aggregation_level as varchar) as reporter_aggregation_level,
+    cast(cn_code as varchar) as cn_code,
+    cast(cn_version_year as integer) as cn_version_year,
+    cast(default_country_applicability as varchar) as default_country_applicability,
+    cast(quantity_tonnes as double) as quantity_tonnes,
+    cast(estimated_embedded_emissions_tco2e as double) as estimated_embedded_emissions_tco2e,
+    cast(gross_carbon_cost_proxy_eur as double) as gross_carbon_cost_proxy_eur,
+    cast(cost_after_free_allocation_before_origin_credit_eur as double) as cost_after_free_allocation_before_origin_credit_eur,
+    cast(adjusted_cbam_cost_estimate_eur as double) as adjusted_cbam_cost_estimate_eur,
+    cast(scenario_id as varchar) as scenario_id,
+    cast(scenario_name as varchar) as scenario_name,
+    cast(production_route as varchar) as production_route,
+    cast(production_route_source_reference as varchar) as production_route_source_reference
+from {{ source('cbam_inputs', 'exposure_input') }}
